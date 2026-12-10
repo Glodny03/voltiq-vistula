@@ -1,4 +1,5 @@
 import { useLoaderData } from "react-router-dom";
+import DOMPurify from "dompurify";
 import { CenteredContent } from "../../components/CenteredContent/CenteredContent";
 import { ContentBox } from "../../components/ContentBox/ContentBox";
 import { MediaGallery } from "../../components/MediaGallery/MediaGallery";
@@ -100,7 +101,11 @@ export const ListingPage = () => {
       </ContentBox>
 
       <ContentBox isSection title="Opis">
-        <div dangerouslySetInnerHTML={{ __html: listing.description }} />
+        <div
+          dangerouslySetInnerHTML={{
+            __html: DOMPurify.sanitize(listing.description),
+          }}
+        />
       </ContentBox>
 
       <ContentBox isSection>
