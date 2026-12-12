@@ -1,6 +1,7 @@
 import multer from "multer";
 import path from "path";
 import { fileURLToPath } from "url";
+import { randomUUID } from "node:crypto";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -25,7 +26,8 @@ const createStorage = (uploadPath) =>
       callback(null, uploadPath || DEFAULT_UPLOAD_PATH);
     },
     filename: (req, file, callback) => {
-      callback(null, `${Date.now()}_${file.originalname}`);
+      const extension = path.extname(file.originalname).toLowerCase();
+      callback(null, `${randomUUID()}${extension}`);
     },
   });
 
